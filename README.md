@@ -1,23 +1,18 @@
 # audit-server-security
 
 A read-only security audit for Linux VPS servers, as a Claude Code skill or a standalone script.
-Linux VPS sunucular için salt-okunur güvenlik denetimi. Claude Code skill'i olarak da tek başına script olarak da kullanılabilir.
 
 **It changes nothing on the server.** It reads configuration and state, then reports. Fixes are listed for you to run yourself.
-**Sunucuda hiçbir şeyi değiştirmez.** Yalnızca okur ve raporlar. Düzeltme adımlarını siz uygularsınız.
 
 > This is an audit, not a certification. A score of 100/100 means these checks passed, not that the server is secure.
-> Bu bir denetim aracıdır, sertifika değildir. 100/100 almak bu kontrollerin geçtiği anlamına gelir, sunucunun güvenli olduğu anlamına gelmez.
 
-## Teşekkür ve kaynak / Credits
+## Credits
 
-Bu skill, **Abdullah Guc**'un ([@abdullahguch](https://x.com/abdullahguch)) 18 Aralık 2026'da paylaştığı [VPS güvenliği tweet'inden](https://x.com/abdullahguch/status/2133991528099950922) yola çıktı. Tweet dört adım öneriyordu: SSH'de root ve şifreli girişi kapatmak, UFW ve Fail2Ban kurmak, unattended-upgrades ile otomatik yamaları açmak ve sunucuyu taramak. Tweet'i inceledim. İleride kendi sunucularımda da işime yarayacağını bildiğim için bu adımları Claude Code ile kullanılabilecek bir skill'e dönüştürdüm. Bu sırada Docker'ın UFW'yi atlaması, cloud-init drop-in tuzağı, Coolify ve yedekler gibi konuları da ekledim.
+This skill started from [a tweet on VPS hardening](https://x.com/abdullahguch/status/2133991528099950922) by **Abdullah Guc** ([@abdullahguch](https://x.com/abdullahguch)), posted on December 18, 2026. The tweet recommended four steps: lock down SSH (no root login, no password authentication), set up UFW and Fail2Ban, enable automatic security updates with unattended-upgrades, and scan the server. I reviewed it and turned it into a Claude Code skill because I knew I would need it for my own servers later. Along the way I added checks for Docker bypassing UFW, the cloud-init drop-in trap, Coolify and backups.
 
-Abdullah Guc'un kendi açık kaynak denetim scripti: **[abdullahguch/vps-hardening-audit](https://github.com/abdullahguch/vps-hardening-audit)**. Bu repo ayrı ve bağımsız olarak yazıldı, o scriptin kodunu içermez. Fikir ve ilham için teşekkürler, Abdullah.
+Abdullah's own open-source audit script is **[abdullahguch/vps-hardening-audit](https://github.com/abdullahguch/vps-hardening-audit)**. This repo is a separate, independent implementation and contains none of its code. Thanks, Abdullah, for the idea and the inspiration.
 
-This skill started from [a tweet on VPS hardening](https://x.com/abdullahguch/status/2133991528099950922) by **Abdullah Guc** ([@abdullahguch](https://x.com/abdullahguch), Dec 18, 2026). I reviewed it and turned its advice into a Claude Code skill because I knew I would need it for my own servers. Along the way I added Docker bypassing UFW, the cloud-init drop-in trap, Coolify and backups. His own open-source audit script is **[abdullahguch/vps-hardening-audit](https://github.com/abdullahguch/vps-hardening-audit)**. This repo is an independent implementation and contains none of its code. Thanks, Abdullah, for the idea.
-
-## What it checks / Neleri kontrol eder
+## What it checks
 
 | Area | Checks |
 |---|---|
@@ -34,7 +29,7 @@ This skill started from [a tweet on VPS hardening](https://x.com/abdullahguch/st
 
 Supported: Ubuntu / Debian (full), RHEL / Rocky / Alma (partial).
 
-## Use with Claude Code / Claude Code ile kullanım
+## Use with Claude Code
 
 Download the skill zip from the [latest release](../../releases/latest) and extract it into `~/.claude/skills/`, or clone a tagged version:
 
@@ -42,24 +37,24 @@ Download the skill zip from the [latest release](../../releases/latest) and extr
 git clone --branch v0.1.0 --depth 1 https://github.com/ecakmak91/audit-server-security ~/.claude/skills/audit-server-security
 ```
 
-Then just ask / Sonra sadece sorun:
+Then just ask:
 
-> "user@1.2.3.4 sunucumu tara" · "Is my VPS secure?" · "Coolify sunucumun güvenliğini kontrol et"
+> "Audit my server user@1.2.3.4" · "Is my VPS secure?" · "Check the security of my Coolify server"
+
+The skill also responds to requests in other languages, such as Turkish.
 
 Claude runs the audit (over SSH, or you paste the output), ranks the findings, and gives the fix commands with a lockout-risk tag for each. **It does not run fixes on your server.** You run them, one at a time, with a second SSH session open.
-Claude denetimi çalıştırır (SSH ile ya da sizin yapıştırdığınız çıktı üzerinden), bulguları önem sırasına koyar ve her düzeltme komutunun kilitlenme riskini belirtir. **Sunucunuzda düzeltme çalıştırmaz.** Komutları siz, ikinci bir SSH oturumu açıkken tek tek uygularsınız.
 
-## Use without Claude / Claude olmadan
+## Use without Claude
 
 Download a **released** version and verify it. Do not pipe `main` into a root shell.
-**Yayınlanmış** bir sürümü indirip doğrulayın. `main` branch'ini doğrudan root shell'e pipe etmeyin.
 
 ```bash
 V=v0.1.0
 curl -fsSLO https://github.com/ecakmak91/audit-server-security/releases/download/$V/audit.sh
 curl -fsSLO https://github.com/ecakmak91/audit-server-security/releases/download/$V/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS     # must say: audit.sh: OK
-less audit.sh                                      # read it / okuyun
+less audit.sh                                      # read it first
 sudo bash audit.sh
 ```
 
@@ -67,10 +62,9 @@ From your own machine: `ssh user@host 'sudo bash -s' < audit.sh`
 
 Fix instructions for every check ID: [`references/checks.md`](references/checks.md). Read "Before any fix" first.
 
-## Sharing output / Çıktıyı paylaşmak
+## Sharing output
 
 The output describes your server's weak spots, users and services. Before you post it in an issue, a forum or a chat, run with `--redact`:
-Çıktı sunucunuzun zayıf noktalarını, kullanıcılarını ve servislerini gösterir. Issue'ya, foruma ya da sohbete yapıştırmadan önce `--redact` ile çalıştırın:
 
 ```bash
 sudo bash audit.sh --redact
@@ -103,7 +97,7 @@ bash tests/run.sh            # all scenarios, needs Docker
 bash tests/run.sh redact     # one scenario
 ```
 
-Scenarios run in throwaway containers (Ubuntu 24.04, Debian 12, AlmaLinux 9). Containers have no systemd, so fail2ban, `ssh.socket`, timers and NTP are only verified on real VMs before a release. CI runs shellcheck and the suite on every PR. Pushing a `v*` tag that matches `VERSION` in `scripts/audit.sh` publishes a release with `audit.sh`, the skill zip and `SHA256SUMS`.
+Scenarios run in throwaway containers (Ubuntu 24.04, Debian 12, AlmaLinux 9). Containers have no systemd, so fail2ban, `ssh.socket`, timers and NTP still need testing on real servers. If you run it on one, reports are welcome. CI runs shellcheck and the suite on every PR. Pushing a `v*` tag that matches `VERSION` in `scripts/audit.sh` publishes a release with `audit.sh`, the skill zip and `SHA256SUMS`.
 
 Security issues: see [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
