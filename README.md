@@ -9,6 +9,12 @@ Linux VPS sunucular için salt-okunur güvenlik denetimi. Claude Code skill'i ol
 > This is an audit, not a certification. A score of 100/100 means these checks passed, not that the server is secure.
 > Bu bir denetim aracıdır, sertifika değildir. 100/100 almak bu kontrollerin geçtiği anlamına gelir, sunucunun güvenli olduğu anlamına gelmez.
 
+## Neden bu skill? / Why this skill?
+
+Bu skill, [@abdullahguch'un VPS güvenliği üzerine paylaştığı tweet](https://x.com/abdullahguch/status/2133991528099950922)ten yola çıktı. Tweet'teki önerileri (SSH'yi kilitlemek, UFW ve Fail2Ban, otomatik güvenlik yamaları, sunucuyu taramak) inceledim. İleride kendi sunucularımda da işime yarayacağını bildiğim için bunları tekrar tekrar kullanılabilecek bir skill'e dönüştürdüm. Bu sırada Docker'ın UFW'yi atlaması, cloud-init drop-in tuzağı, Coolify ve yedekler gibi eksik kalan konuları da ekledim.
+
+This skill started from [a tweet on VPS hardening by @abdullahguch](https://x.com/abdullahguch/status/2133991528099950922). I reviewed its advice and turned it into a reusable skill because I knew I would need it for my own servers. Along the way I added what was missing: Docker bypassing UFW, the cloud-init drop-in trap, Coolify and backups.
+
 ## What it checks / Neleri kontrol eder
 
 | Area | Checks |
