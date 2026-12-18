@@ -9,11 +9,13 @@ Linux VPS sunucular için salt-okunur güvenlik denetimi. Claude Code skill'i ol
 > This is an audit, not a certification. A score of 100/100 means these checks passed, not that the server is secure.
 > Bu bir denetim aracıdır, sertifika değildir. 100/100 almak bu kontrollerin geçtiği anlamına gelir, sunucunun güvenli olduğu anlamına gelmez.
 
-## Neden bu skill? / Why this skill?
+## Teşekkür ve kaynak / Credits
 
-Bu skill, [@abdullahguch'un VPS güvenliği üzerine paylaştığı tweet](https://x.com/abdullahguch/status/2133991528099950922)ten yola çıktı. Tweet'teki önerileri (SSH'yi kilitlemek, UFW ve Fail2Ban, otomatik güvenlik yamaları, sunucuyu taramak) inceledim. İleride kendi sunucularımda da işime yarayacağını bildiğim için bunları tekrar tekrar kullanılabilecek bir skill'e dönüştürdüm. Bu sırada Docker'ın UFW'yi atlaması, cloud-init drop-in tuzağı, Coolify ve yedekler gibi eksik kalan konuları da ekledim.
+Bu skill, **Abdullah Guc**'un ([@abdullahguch](https://x.com/abdullahguch)) 18 Aralık 2026'da paylaştığı [VPS güvenliği tweet'inden](https://x.com/abdullahguch/status/2133991528099950922) yola çıktı. Tweet dört adım öneriyordu: SSH'de root ve şifreli girişi kapatmak, UFW ve Fail2Ban kurmak, unattended-upgrades ile otomatik yamaları açmak ve sunucuyu taramak. Tweet'i inceledim. İleride kendi sunucularımda da işime yarayacağını bildiğim için bu adımları Claude Code ile kullanılabilecek bir skill'e dönüştürdüm. Bu sırada Docker'ın UFW'yi atlaması, cloud-init drop-in tuzağı, Coolify ve yedekler gibi konuları da ekledim.
 
-This skill started from [a tweet on VPS hardening by @abdullahguch](https://x.com/abdullahguch/status/2133991528099950922). I reviewed its advice and turned it into a reusable skill because I knew I would need it for my own servers. Along the way I added what was missing: Docker bypassing UFW, the cloud-init drop-in trap, Coolify and backups.
+Abdullah Guc'un kendi açık kaynak denetim scripti: **[abdullahguch/vps-hardening-audit](https://github.com/abdullahguch/vps-hardening-audit)**. Bu repo ayrı ve bağımsız olarak yazıldı, o scriptin kodunu içermez. Fikir ve ilham için teşekkürler, Abdullah.
+
+This skill started from [a tweet on VPS hardening](https://x.com/abdullahguch/status/2133991528099950922) by **Abdullah Guc** ([@abdullahguch](https://x.com/abdullahguch), Dec 18, 2026). I reviewed it and turned its advice into a Claude Code skill because I knew I would need it for my own servers. Along the way I added Docker bypassing UFW, the cloud-init drop-in trap, Coolify and backups. His own open-source audit script is **[abdullahguch/vps-hardening-audit](https://github.com/abdullahguch/vps-hardening-audit)**. This repo is an independent implementation and contains none of its code. Thanks, Abdullah, for the idea.
 
 ## What it checks / Neleri kontrol eder
 
@@ -37,7 +39,7 @@ Supported: Ubuntu / Debian (full), RHEL / Rocky / Alma (partial).
 Download the skill zip from the [latest release](../../releases/latest) and extract it into `~/.claude/skills/`, or clone a tagged version:
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/ecakmak91/audit-server-security ~/.claude/skills/audit-server-security
+git clone --branch v0.1.0 --depth 1 https://github.com/ecakmak91/audit-server-security ~/.claude/skills/audit-server-security
 ```
 
 Then just ask / Sonra sadece sorun:
@@ -53,7 +55,7 @@ Download a **released** version and verify it. Do not pipe `main` into a root sh
 **Yayınlanmış** bir sürümü indirip doğrulayın. `main` branch'ini doğrudan root shell'e pipe etmeyin.
 
 ```bash
-V=v1.0.0
+V=v0.1.0
 curl -fsSLO https://github.com/ecakmak91/audit-server-security/releases/download/$V/audit.sh
 curl -fsSLO https://github.com/ecakmak91/audit-server-security/releases/download/$V/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS     # must say: audit.sh: OK
